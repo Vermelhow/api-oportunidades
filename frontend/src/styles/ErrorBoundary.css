@@ -126,7 +126,7 @@
 }
 
 .error-boundary-actions .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--indigo-fill) 0%, #764ba2 100%);
   color: white;
   border: none;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
@@ -161,7 +161,7 @@
 }
 
 .error-boundary-footer a {
-  color: #667eea;
+  color: var(--indigo-text);
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s;
@@ -283,7 +283,8 @@
 
 .empty-state-message {
   font-size: 1rem;
-  color: #64748b;
+  /* REQ-A19: #64748b sobre a película translúcida do estado vazio dava ~4,1:1 */
+  color: var(--text-medium);
   margin: 0;
   line-height: 1.6;
   max-width: 400px;
@@ -297,7 +298,7 @@
 
 .empty-state-action .btn {
   padding: 14px 32px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--indigo-fill) 0%, #764ba2 100%);
   color: white;
   border: none;
   border-radius: 12px;

@@ -23,7 +23,8 @@
 }
 
 .perfil-subtitle {
-  color: var(--color-text-secondary, #666);
+  /* REQ-A19: --color-text-secondary não existe; o #666 de reserva dava ~3,6:1 sobre o fundo cinza da página */
+  color: var(--text-medium);
   font-size: 1rem;
 }
 
@@ -49,7 +50,7 @@
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--indigo-fill) 0%, #764ba2 100%);
   color: white;
   display: flex;
   align-items: center;

@@ -161,7 +161,8 @@
 }
 
 .search-no-results {
-  color: #dc2626;
+  /* REQ-A19: #dc2626 sobre o fundo cinza da página dava ~3,0:1 */
+  color: #991b1b;
   font-weight: 600;
   display: inline-flex;
   align-items: center;

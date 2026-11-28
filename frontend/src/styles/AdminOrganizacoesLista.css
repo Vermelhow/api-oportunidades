@@ -41,7 +41,8 @@
 }
 
 .admin-header p {
-  color: #64748b;
+  /* REQ-A19: #64748b sobre o fundo cinza da página ficava em ~3,1:1 */
+  color: var(--text-medium);
   margin: 0;
   font-size: 1rem;
 }
@@ -120,7 +121,8 @@
 .list-counter {
   margin-bottom: 1.5rem;
   padding: 0.75rem 1rem;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  /* REQ-A19: branco sobre #3b82f6 dava 3,7:1 no início do gradiente; #2563eb→#1d4ed8 mantém o azul e passa de 5:1 */
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
   display: inline-block;
@@ -223,7 +225,8 @@
 }
 
 .info-link {
-  color: #3b82f6;
+  /* REQ-A19: #3b82f6 sobre #f9fafb dava 3,5:1 */
+  color: #2563eb;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s ease;
@@ -234,7 +237,7 @@
 }
 
 .info-link:hover {
-  color: #2563eb;
+  color: #1d4ed8;
   text-decoration: underline;
 }
 
@@ -284,13 +287,15 @@
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  /* REQ-A19: branco sobre #3b82f6 dava 3,7:1 no início do gradiente; #2563eb→#1d4ed8 mantém o azul e passa de 5:1.
+     Esta regra vaza para todos os .btn-primary do sistema (Cadastrar, Entrar, Demonstrar Interesse...) */
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
   color: white;
   box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
   box-shadow: 0 6px 12px -2px rgba(59, 130, 246, 0.4);
   transform: translateY(-2px);
 }

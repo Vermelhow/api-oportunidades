@@ -149,7 +149,7 @@ function AdminCategorias() {
   return (
     <div className="admin-layout">
       <Sidebar />
-      <div className="admin-content" id="main-content">
+      <main className="admin-content" id="main-content">
         <div className="admin-header">
           <div>
             <h1><span aria-hidden="true">🏷️</span> Gerenciar Categorias</h1>
@@ -237,7 +237,7 @@ function AdminCategorias() {
             ))}
           </div>
         )}
-      </div>
+      </main>
 
       <ConfirmModal
         isOpen={Boolean(categoriaParaExcluir)}

@@ -60,7 +60,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="nav desktop-nav">
+        <nav className="nav desktop-nav" aria-label="Navegação principal">
           <Link to="/" className="nav-link" aria-current={currentPage('/')}>Home</Link>
           <Link to="/oportunidades" className="nav-link" aria-current={currentPage('/oportunidades')}>Oportunidades</Link>
           {signed && (
@@ -136,6 +136,7 @@ export default function Header() {
         id={mobileMenuId}
         className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}
         ref={mobileMenuRef}
+        aria-label="Menu móvel"
         aria-hidden={!mobileMenuOpen}
       >
         <div className="mobile-menu-header">

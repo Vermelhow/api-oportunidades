@@ -106,7 +106,7 @@ function AdminOrganizacoesLista() {
     return (
       <div className="admin-layout">
         <Sidebar />
-        <div className="admin-content" id="main-content">
+        <main className="admin-content" id="main-content">
           <div className="admin-header">
             <div>
               <h1><span aria-hidden="true">🏢</span> Gerenciar Organizações</h1>
@@ -114,7 +114,7 @@ function AdminOrganizacoesLista() {
             </div>
           </div>
           <SkeletonList count={4} />
-        </div>
+        </main>
       </div>
     );
   }
@@ -124,7 +124,7 @@ function AdminOrganizacoesLista() {
     return (
       <div className="admin-layout">
         <Sidebar />
-        <div className="admin-content" id="main-content">
+        <main className="admin-content" id="main-content">
           <div className="admin-header">
             <div>
               <h1><span aria-hidden="true">🏢</span> Gerenciar Organizações</h1>
@@ -137,7 +137,7 @@ function AdminOrganizacoesLista() {
             onRetry={loadOrganizacoes}
             icon="⚠️"
           />
-        </div>
+        </main>
       </div>
     );
   }
@@ -146,7 +146,7 @@ function AdminOrganizacoesLista() {
     <div className="admin-layout">
       <Sidebar />
       
-      <div className="admin-content" id="main-content">
+      <main className="admin-content" id="main-content">
         <div className="admin-header">
           <div>
             <h1><span aria-hidden="true">🏢</span> Gerenciar Organizações</h1>
@@ -293,7 +293,7 @@ function AdminOrganizacoesLista() {
             ))}
           </div>
         )}
-      </div>
+      </main>
 
       {/* Modal de Confirmação */}
       {showConfirmModal && (

@@ -89,7 +89,7 @@ function AdminPessoas() {
   return (
     <div className="admin-layout">
       <Sidebar />
-      <div className="admin-content" id="main-content">
+      <main className="admin-content" id="main-content">
         <div className="admin-header">
           <div>
             <h1><span aria-hidden="true">👥</span> Gerenciar Pessoas</h1>
@@ -173,7 +173,7 @@ function AdminPessoas() {
             })}
           </div>
         )}
-      </div>
+      </main>
 
       {/* Modal de Detalhes */}
       {pessoaSelecionada && (

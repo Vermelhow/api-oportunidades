@@ -46,9 +46,9 @@ export default function OrganizacaoDetalhe() {
     return (
       <div className="admin-layout">
         <Sidebar />
-        <div className="admin-content" id="main-content">
+        <main className="admin-content" id="main-content">
           <Loading fullscreen={false} text="Carregando organização..." size="lg" />
-        </div>
+        </main>
       </div>
     );
   }
@@ -57,7 +57,7 @@ export default function OrganizacaoDetalhe() {
     return (
       <div className="admin-layout">
         <Sidebar />
-        <div className="admin-content" id="main-content">
+        <main className="admin-content" id="main-content">
           <ErrorMessage
             title="Erro ao Carregar Organização"
             message={error?.message || 'Organização não encontrada.'}
@@ -67,7 +67,7 @@ export default function OrganizacaoDetalhe() {
           <button onClick={() => navigate('/admin/organizacoes')} className="btn btn-outline" style={{ marginTop: '1rem' }}>
             <span aria-hidden="true">←</span> Voltar para Organizações
           </button>
-        </div>
+        </main>
       </div>
     );
   }
@@ -75,7 +75,7 @@ export default function OrganizacaoDetalhe() {
   return (
     <div className="admin-layout">
       <Sidebar />
-      <div className="admin-content" id="main-content">
+      <main className="admin-content" id="main-content">
         <div className="admin-header">
           <div>
             <h1><span aria-hidden="true">🏢</span> {organizacao.nome}</h1>
@@ -148,7 +148,7 @@ export default function OrganizacaoDetalhe() {
             </ul>
           )}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

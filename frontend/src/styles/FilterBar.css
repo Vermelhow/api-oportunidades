@@ -42,7 +42,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0.25rem 0.625rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--indigo-fill) 0%, #764ba2 100%);
   color: white;
   border-radius: 12px;
   /* REQ-A20: 0.75rem (12px) prejudicava a leitura da contagem de filtros ativos */
@@ -71,7 +71,8 @@
 .btn-clear-filters {
   padding: 0.625rem 1rem;
   background: #fef2f2;
-  color: #dc2626;
+  /* REQ-A19: #dc2626 sobre #fef2f2 dava 4,4:1 */
+  color: #b91c1c;
   border: 1px solid #fecaca;
   border-radius: 8px;
   font-size: 0.875rem;

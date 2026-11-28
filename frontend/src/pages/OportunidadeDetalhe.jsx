@@ -172,7 +172,7 @@ export default function OportunidadeDetalhe() {
     <Layout>
       <div className="oportunidade-detalhe-page">
         {/* Breadcrumb */}
-        <nav className="breadcrumb">
+        <nav className="breadcrumb" aria-label="Trilha de navegação">
           <Link to="/">Home</Link>
           <span className="separator">›</span>
           <Link to="/oportunidades">Oportunidades</Link>

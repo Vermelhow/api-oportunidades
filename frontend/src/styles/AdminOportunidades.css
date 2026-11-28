@@ -235,7 +235,8 @@
 
 /* Error Messages */
 .error-message {
-  color: #ef4444;
+  /* REQ-A19: #ef4444 sobre branco dava 3,8:1 */
+  color: #b91c1c;
   /* REQ-A20: 0.85rem (13.6px) ficava pequeno para uma mensagem de erro de formulário */
   font-size: 0.875rem;
   font-weight: 500;
@@ -362,6 +363,8 @@
 
 .btn-secondary:hover:not(:disabled) {
   background: var(--bg-light);
+  /* REQ-A19: sem cor própria, o texto herdava o branco de index.css (.btn-secondary:hover) e sumia sobre este fundo claro (1,1:1) */
+  color: var(--text-dark);
   border-color: var(--text-medium);
 }
 

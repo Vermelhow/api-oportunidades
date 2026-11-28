@@ -182,13 +182,13 @@ function AdminOrganizacoes() {
     return (
       <div className="admin-layout">
         <Sidebar />
-        <div className="admin-content" id="main-content">
+        <main className="admin-content" id="main-content">
           <Loading 
             fullscreen={false} 
             text="Carregando organização..." 
             size="lg" 
           />
-        </div>
+        </main>
       </div>
     );
   }
@@ -197,7 +197,7 @@ function AdminOrganizacoes() {
     <div className="admin-layout">
       <Sidebar />
       
-      <div className="admin-content" id="main-content">
+      <main className="admin-content" id="main-content">
         <div className="admin-header">
           <div>
             <h1>{isEditMode ? <><span aria-hidden="true">✏️</span> Editar Organização</> : <><span aria-hidden="true">➕</span> Nova Organização</>}</h1>
@@ -339,7 +339,7 @@ function AdminOrganizacoes() {
             </button>
           </FormActions>
         </form>
-      </div>
+      </main>
     </div>
   );
 }

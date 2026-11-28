@@ -150,7 +150,7 @@ export default function Sidebar() {
       </div>
 
       {/* Navigation Menu */}
-      <nav className="sidebar-nav">
+      <nav className="sidebar-nav" aria-label="Menu do painel">
         {menuItems.map((section, idx) => (
           <div key={idx} className="nav-section">
             {!isCollapsed && (

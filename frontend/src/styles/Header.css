@@ -255,7 +255,7 @@
 
 .dropdown-item:hover {
   background: #f3f4f6;
-  color: #667eea;
+  color: var(--indigo-text);
 }
 
 .dropdown-icon {

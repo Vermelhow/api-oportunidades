@@ -407,7 +407,8 @@ body.sidebar-collapsed .dashboard-content {
 .section-link {
   font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--primary-blue);
+  /* REQ-A19: --primary-blue sobre o fundo cinza da página ficava em ~3,4:1 */
+  color: var(--primary-dark);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -645,7 +646,8 @@ body.sidebar-collapsed .dashboard-content {
 .alert-action {
   font-size: 0.9375rem;
   font-weight: 700;
-  color: var(--primary-blue);
+  /* REQ-A19: --primary-blue sobre o fundo cinza da página ficava em ~3,4:1 */
+  color: var(--primary-dark);
   text-decoration: none;
   display: inline-flex;
   align-items: center;

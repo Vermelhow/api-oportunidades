@@ -115,6 +115,10 @@ html {
   --accent-red: #dc3545;
   --accent-purple: #8b5cf6;
   --accent-orange: #f97316;
+  /* REQ-A19: o índigo original (#667eea) dava 3,7:1 com texto branco e como texto sobre branco.
+     --indigo-fill: fundos de gradiente com texto branco; --indigo-text: texto/links sobre branco ou tintas claras. */
+  --indigo-fill: #5563d6;
+  --indigo-text: #4352c9;
   
   /* Cores de Fundo */
   --bg-light: #f5f5f0;
@@ -125,7 +129,8 @@ html {
   
   /* Cores de Texto */
   --text-dark: #2c3e50;
-  --text-medium: #6c757d;
+  /* REQ-A19: #6c757d dava 4,29:1 sobre --bg-light e ~3:1 sobre o fundo cinza da página; #495057 (mesma família de cinzas) passa de 4,5:1 em ambos */
+  --text-medium: #495057;
   --text-light: #adb5bd;
   --text-white: #ffffff;
   
@@ -314,8 +319,12 @@ code {
 
 .btn:focus-visible {
   outline: none;
-  /* Anel duplo (branco + azul) garante contraste evidente mesmo sobre botões coloridos */
-  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px var(--primary-blue);
+  /* Anel duplo (branco + azul) garante contraste evidente mesmo sobre botões coloridos.
+     REQ-A05: !important porque regras de componente (ex.: .card-actions .btn-primary,
+     .empty-state-action .btn) definem box-shadow com a mesma especificidade e, por serem
+     carregadas depois, apagavam este anel. No alto contraste o foco é o contorno ciano
+     (accessibility-preferences.css). */
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px var(--primary-blue) !important;
 }
 
 .btn:active {
@@ -558,6 +567,13 @@ a {
 
 a:hover {
   color: var(--primary-dark);
+}
+
+/* REQ-A19: a:hover (azul-escuro) tem mais especificidade que regras de uma só classe e escurecia, ao passar o mouse,
+   o texto de botões-link sobre azul e de itens de menu sobre fundos escuros (1,0–1,8:1). Estes mantêm o texto claro. */
+a.btn-primary:hover,
+a.nav-link:hover {
+  color: white;
 }
 
 /* Utilidades */

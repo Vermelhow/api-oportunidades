@@ -546,6 +546,11 @@ html[data-a11y-contrast="high"] :is(input, select, textarea):focus {
   outline-offset: 3px !important;
 }
 
+/* O anel de foco dos botões (index.css) usa box-shadow !important; aqui ele sai para o foco ser só o contorno ciano */
+html[data-a11y-contrast="high"] .btn:focus-visible {
+  box-shadow: none !important;
+}
+
 /* Dentro de contêineres com overflow oculto o anel externo seria cortado */
 html[data-a11y-contrast="high"] :is(.sidebar, .nav-link, .mobile-menu, .a11y-panel, .sidebar-mobile-bar) :focus-visible,
 html[data-a11y-contrast="high"] .nav-link:focus-visible {

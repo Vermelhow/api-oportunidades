@@ -81,7 +81,8 @@
 }
 
 .a11y-trigger--sidebar:hover {
-  background: rgba(255, 255, 255, 0.22);
+  /* REQ-A19: 0.22 de branco sobre a parte clara do gradiente do menu lateral deixava o texto branco em 4,4:1 */
+  background: rgba(255, 255, 255, 0.18);
   border-color: #ffffff;
 }
 
