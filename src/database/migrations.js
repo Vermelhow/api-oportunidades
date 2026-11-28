@@ -19,11 +19,25 @@ function initMigrationsTable() {
 
 // Executa uma migration específica dentro de uma transação
 function executeMigration(file, migrationModule) {
+    // Migrations que recriam tabelas referenciadas por chaves estrangeiras precisam rodar com
+    // foreign_keys=OFF. O PRAGMA é ignorado dentro de transação, então é desligado antes do BEGIN.
+    const semForeignKeys = migrationModule.disableForeignKeys === true;
+    if (semForeignKeys) {
+        db.pragma('foreign_keys = OFF');
+    }
+
     try {
+        const violacoesAntes = semForeignKeys ? db.pragma('foreign_key_check').length : 0;
+
         db.prepare('BEGIN TRANSACTION').run();
         
         // Executa a migration
         migrationModule.up(db);
+
+        // Com as FKs desligadas, garante que a migration não deixou referências quebradas
+        if (semForeignKeys && db.pragma('foreign_key_check').length > violacoesAntes) {
+            throw new Error(`Migration ${file} deixaria referências inválidas entre tabelas; alterações desfeitas.`);
+        }
         
         // Registra a execução
         db.prepare("INSERT INTO migrations (name) VALUES (?)").run(file);
@@ -34,6 +48,10 @@ function executeMigration(file, migrationModule) {
         // Rollback em caso de erro
         db.prepare('ROLLBACK').run();
         throw err;
+    } finally {
+        if (semForeignKeys) {
+            db.pragma('foreign_keys = ON');
+        }
     }
 }
 
@@ -46,9 +64,9 @@ export async function runMigrations() {
         // Verifica as migrations já executadas
         const executedMigrations = db.prepare("SELECT name FROM migrations").all().map(m => m.name);
 
-        // Lista todos os arquivos de migration
+        // Lista todos os arquivos de migration (ignora ocultos, como os "._*" que o macOS cria em discos ExFAT)
         const files = fs.readdirSync(path.join(__dirname, "migrations"))
-            .filter(f => f.endsWith('.js'))
+            .filter(f => f.endsWith('.js') && !f.startsWith('.'))
             .sort(); // Garante ordem de execução
 
         for (const file of files) {

@@ -231,6 +231,11 @@ export const validateOrganizacaoAtualizar = [
 
 // ========== VALIDAÇÕES DE OPORTUNIDADES ==========
 
+// Lista única usada na criação e na atualização, para os dois validadores não divergirem
+const TIPOS_OPORTUNIDADE = ['emprego', 'estagio', 'curso', 'evento', 'projeto', 'voluntariado'];
+const MENSAGEM_TIPO_OPORTUNIDADE =
+    `Tipo deve ser: ${TIPOS_OPORTUNIDADE.slice(0, -1).join(', ')} ou ${TIPOS_OPORTUNIDADE.at(-1)}`;
+
 export const validateOportunidadeCriar = [
     body('titulo')
         .trim()
@@ -258,8 +263,8 @@ export const validateOportunidadeCriar = [
         .trim()
         .notEmpty()
         .withMessage('Tipo é obrigatório')
-        .isIn(['emprego', 'estagio', 'curso', 'evento', 'projeto', 'voluntariado'])
-        .withMessage('Tipo deve ser: emprego, estagio, curso, evento, projeto ou voluntariado'),
+        .isIn(TIPOS_OPORTUNIDADE)
+        .withMessage(MENSAGEM_TIPO_OPORTUNIDADE),
     
     body('status')
         .optional()
@@ -329,8 +334,8 @@ export const validateOportunidadeAtualizar = [
     body('tipo')
         .optional()
         .trim()
-        .isIn(['emprego', 'estagio', 'curso', 'evento', 'projeto'])
-        .withMessage('Tipo deve ser: emprego, estagio, curso, evento ou projeto'),
+        .isIn(TIPOS_OPORTUNIDADE)
+        .withMessage(MENSAGEM_TIPO_OPORTUNIDADE),
     
     body('status')
         .optional()
