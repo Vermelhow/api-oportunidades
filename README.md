@@ -99,12 +99,12 @@ Authorization: Bearer SEU_TOKEN_JWT
 
 ### 🚀 Rotas Principais
 
-#### 📂 Categorias (públicas)
+#### 📂 Categorias (consulta pública; alterações requerem login)
 - `GET /api/categorias` - Listar
 - `GET /api/categorias/:id` - Buscar por ID
-- `POST /api/categorias` - Criar
-- `PUT /api/categorias/:id` - Atualizar
-- `DELETE /api/categorias/:id` - Excluir
+- `POST /api/categorias` 🔒 - Criar
+- `PUT /api/categorias/:id` 🔒 - Atualizar
+- `DELETE /api/categorias/:id` 🔒 - Excluir
 
 #### 👥 Pessoas
 - `GET /api/pessoas` - Listar
@@ -114,12 +114,12 @@ Authorization: Bearer SEU_TOKEN_JWT
 - `PUT /api/pessoas/:id` 🔒 - Atualizar (próprio usuário)
 - `DELETE /api/pessoas/:id` 🔒 - Excluir (próprio usuário)
 
-#### 🏢 Organizações (públicas)
+#### 🏢 Organizações (consulta pública; alterações requerem login)
 - `GET /api/organizacoes` - Listar
 - `GET /api/organizacoes/:id` - Buscar por ID
-- `POST /api/organizacoes` - Criar
-- `PUT /api/organizacoes/:id` - Atualizar
-- `DELETE /api/organizacoes/:id` - Excluir
+- `POST /api/organizacoes` 🔒 - Criar
+- `PUT /api/organizacoes/:id` 🔒 - Atualizar
+- `DELETE /api/organizacoes/:id` 🔒 - Excluir
 
 #### 💼 Oportunidades
 - `GET /api/oportunidades` - Listar

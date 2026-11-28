@@ -295,7 +295,12 @@ Authorization: Bearer SEU_TOKEN
 
 ### Criar categoria
 
-**POST** `/api/categorias`
+**POST** `/api/categorias` 🔒 **Requer autenticação**
+
+**Headers:**
+```
+Authorization: Bearer SEU_TOKEN
+```
 
 **Request Body:**
 ```json
@@ -325,12 +330,18 @@ Authorization: Bearer SEU_TOKEN
 ```
 
 **Erros:**
+- `401`: Token não fornecido ou inválido
 - `409`: Categoria já existe
 - `400`: Erro de validação
 
 ### Atualizar categoria
 
-**PUT** `/api/categorias/:id`
+**PUT** `/api/categorias/:id` 🔒 **Requer autenticação**
+
+**Headers:**
+```
+Authorization: Bearer SEU_TOKEN
+```
 
 **Request Body:** (campos opcionais)
 ```json
@@ -354,16 +365,23 @@ Authorization: Bearer SEU_TOKEN
 ```
 
 **Erros:**
+- `401`: Token não fornecido ou inválido
 - `404`: Categoria não encontrada
 - `409`: Já existe outra categoria com esse nome
 
 ### Excluir categoria
 
-**DELETE** `/api/categorias/:id`
+**DELETE** `/api/categorias/:id` 🔒 **Requer autenticação**
+
+**Headers:**
+```
+Authorization: Bearer SEU_TOKEN
+```
 
 **Response (204):** Sem conteúdo
 
 **Erros:**
+- `401`: Token não fornecido ou inválido
 - `404`: Categoria não encontrada
 
 ---
@@ -419,7 +437,12 @@ Authorization: Bearer SEU_TOKEN
 
 ### Criar organização
 
-**POST** `/api/organizacoes`
+**POST** `/api/organizacoes` 🔒 **Requer autenticação**
+
+**Headers:**
+```
+Authorization: Bearer SEU_TOKEN
+```
 
 **Request Body:**
 ```json
@@ -460,12 +483,18 @@ Authorization: Bearer SEU_TOKEN
 ```
 
 **Erros:**
+- `401`: Token não fornecido ou inválido
 - `400`: Email já cadastrado
 - `400`: Erro de validação
 
 ### Atualizar organização
 
-**PUT** `/api/organizacoes/:id`
+**PUT** `/api/organizacoes/:id` 🔒 **Requer autenticação**
+
+**Headers:**
+```
+Authorization: Bearer SEU_TOKEN
+```
 
 **Request Body:** (todos os campos opcionais)
 ```json
@@ -495,16 +524,23 @@ Authorization: Bearer SEU_TOKEN
 ```
 
 **Erros:**
+- `401`: Token não fornecido ou inválido
 - `404`: Organização não encontrada
 - `400`: Email já cadastrado
 
 ### Excluir organização
 
-**DELETE** `/api/organizacoes/:id`
+**DELETE** `/api/organizacoes/:id` 🔒 **Requer autenticação**
+
+**Headers:**
+```
+Authorization: Bearer SEU_TOKEN
+```
 
 **Response (204):** Sem conteúdo
 
 **Erros:**
+- `401`: Token não fornecido ou inválido
 - `404`: Organização não encontrada
 
 ---
@@ -631,7 +667,7 @@ Authorization: Bearer SEU_TOKEN
 - `descricao` (mínimo 20 caracteres)
 - `categoria_id` (número inteiro positivo)
 - `organizacao_id` (número inteiro positivo)
-- `tipo`: `emprego`, `estagio`, `curso`, `evento` ou `projeto`
+- `tipo`: `emprego`, `estagio`, `curso`, `evento`, `projeto` ou `voluntariado`
 
 **Campos opcionais:**
 - `status`: `ativa` (padrão), `encerrada` ou `pausada`

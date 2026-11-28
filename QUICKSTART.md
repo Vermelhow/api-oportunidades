@@ -142,21 +142,7 @@ Abra: `docs/endpoints.md`
 ## ⚡ Exemplo Completo: Criar uma Oportunidade
 
 ```bash
-# 1. Criar categoria
-curl -X POST http://localhost:3000/api/categorias \
-  -H "Content-Type: application/json" \
-  -d '{"nome": "Tecnologia", "descricao": "Vagas na área de TI"}'
-
-# 2. Criar organização
-curl -X POST http://localhost:3000/api/organizacoes \
-  -H "Content-Type: application/json" \
-  -d '{
-    "nome": "Tech Corp",
-    "email": "contato@techcorp.com",
-    "website": "https://techcorp.com"
-  }'
-
-# 3. Criar pessoa (você)
+# 1. Criar pessoa (você)
 curl -X POST http://localhost:3000/api/pessoas \
   -H "Content-Type: application/json" \
   -d '{
@@ -165,10 +151,26 @@ curl -X POST http://localhost:3000/api/pessoas \
     "senha": "senha123"
   }'
 
-# 4. Fazer login e copiar o token
+# 2. Fazer login e copiar o token
 curl -X POST http://localhost:3000/api/pessoas/login \
   -H "Content-Type: application/json" \
   -d '{"email": "joao@email.com", "senha": "senha123"}'
+
+# 3. Criar categoria (requer o token)
+curl -X POST http://localhost:3000/api/categorias \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer SEU_TOKEN_AQUI" \
+  -d '{"nome": "Tecnologia", "descricao": "Vagas na área de TI"}'
+
+# 4. Criar organização (requer o token)
+curl -X POST http://localhost:3000/api/organizacoes \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer SEU_TOKEN_AQUI" \
+  -d '{
+    "nome": "Tech Corp",
+    "email": "contato@techcorp.com",
+    "website": "https://techcorp.com"
+  }'
 
 # 5. Criar oportunidade (com o token)
 curl -X POST http://localhost:3000/api/oportunidades \
