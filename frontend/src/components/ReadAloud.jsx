@@ -8,7 +8,10 @@ const ERROR_MESSAGES = {
   empty: 'Não há texto disponível para ler nesta oportunidade.',
   failed: 'Não foi possível ler em voz alta. Tente novamente ou use o leitor de tela do seu dispositivo.',
   'not-started':
-    'A leitura não começou. Verifique o volume e se o dispositivo tem uma voz em português instalada.',
+    'A leitura não começou. Verifique o volume, o modo silencioso do aparelho (no iPhone, o botão lateral) e se há uma voz em português instalada.',
+  blocked: 'O navegador bloqueou o áudio. Toque novamente em “Ouvir oportunidade”.',
+  audio: 'O áudio do aparelho está em uso ou indisponível. Feche outros sons e tente novamente.',
+  'no-voice': 'O aparelho não tem voz em português disponível. Instale uma nos ajustes de voz do sistema.',
 };
 
 // Texto da região de status: só muda quando o estado muda (o progresso fica fora dela para não ser anunciado a cada trecho)
@@ -79,7 +82,7 @@ export default function ReadAloud({ oportunidade }) {
         <>
           <p className="read-aloud-hint">
             Ouça o título, as informações principais e a descrição, em português do Brasil. A leitura só começa quando
-            você escolher.
+            você escolher. Se não ouvir nada, aumente o volume e desative o modo silencioso do aparelho.
           </p>
 
           <div className="read-aloud-controls">

@@ -146,7 +146,7 @@ function AdminOrganizacoesLista() {
     <div className="admin-layout">
       <Sidebar />
       
-      <main className="admin-content" id="main-content">
+      <main className="admin-content admin-lista" id="main-content">
         <div className="admin-header">
           <div>
             <h1><span aria-hidden="true">🏢</span> Gerenciar Organizações</h1>

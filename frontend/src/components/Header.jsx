@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import useFocusTrap from '../hooks/useFocusTrap';
@@ -18,6 +19,23 @@ export default function Header() {
   // fecha com Escape e devolve o foco ao botão que abriu o menu
   const userMenuRef = useFocusTrap(userMenuOpen, closeUserMenu);
   const mobileMenuRef = useFocusTrap(mobileMenuOpen, closeMobileMenu);
+
+  // Com o menu aberto a página atrás não rola; ao ampliar a janela até o menu sumir, ele fecha para não travar a rolagem
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    document.body.style.overflow = 'hidden';
+
+    function closeIfHidden() {
+      const menu = mobileMenuRef.current;
+      if (menu && getComputedStyle(menu).display === 'none') setMobileMenuOpen(false);
+    }
+    window.addEventListener('resize', closeIfHidden);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('resize', closeIfHidden);
+    };
+  }, [mobileMenuOpen, mobileMenuRef]);
 
   function currentPage(path) {
     return location.pathname === path ? 'page' : undefined;
@@ -126,73 +144,89 @@ export default function Header() {
         </button>
       </div>
 
-      {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
-        <div className="mobile-menu-overlay" onClick={closeMobileMenu}></div>
-      )}
+      {/* Menu e fundo escuro ficam no <body> (portal): fora do cabeçalho sticky, nenhum bloco da página
+          nem o logo/botão do cabeçalho pode ficar por cima do menu aberto */}
+      {createPortal(
+        <>
+          {mobileMenuOpen && (
+            <div className="mobile-menu-overlay" onClick={closeMobileMenu}></div>
+          )}
 
-      {/* Mobile Menu */}
-      <nav
-        id={mobileMenuId}
-        className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}
-        ref={mobileMenuRef}
-        aria-label="Menu móvel"
-        aria-hidden={!mobileMenuOpen}
-      >
-        <div className="mobile-menu-header">
-          {signed && user && (
-            <div className="mobile-user-info">
-              <span className="mobile-user-avatar" aria-hidden="true">👤</span>
-              <div>
-                <p className="mobile-user-name">{user.nome}</p>
-                <p className="mobile-user-email">{user.email}</p>
+          <nav
+            id={mobileMenuId}
+            className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}
+            ref={mobileMenuRef}
+            aria-label="Menu móvel"
+            aria-hidden={!mobileMenuOpen}
+          >
+            <div className="mobile-menu-header">
+              <div className="mobile-menu-topbar">
+                <span className="mobile-menu-title">Menu</span>
+                <button
+                  type="button"
+                  className="mobile-menu-close"
+                  onClick={closeMobileMenu}
+                  aria-label="Fechar menu"
+                >
+                  <span aria-hidden="true">✕</span>
+                </button>
               </div>
+              {signed && user && (
+                <div className="mobile-user-info">
+                  <span className="mobile-user-avatar" aria-hidden="true">👤</span>
+                  <div>
+                    <p className="mobile-user-name">{user.nome}</p>
+                    <p className="mobile-user-email">{user.email}</p>
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-        </div>
 
-        <div className="mobile-menu-links">
-          <Link to="/" className="mobile-nav-link" onClick={closeMobileMenu} aria-current={currentPage('/')}>
-            <span className="mobile-link-icon" aria-hidden="true">🏠</span>
-            Home
-          </Link>
-          <Link to="/oportunidades" className="mobile-nav-link" onClick={closeMobileMenu} aria-current={currentPage('/oportunidades')}>
-            <span className="mobile-link-icon" aria-hidden="true">📋</span>
-            Oportunidades
-          </Link>
-          {signed && (
-            <>
-              <Link to="/perfil" className="mobile-nav-link" onClick={closeMobileMenu} aria-current={currentPage('/perfil')}>
-                <span className="mobile-link-icon" aria-hidden="true">👤</span>
-                Meu Perfil
+            <div className="mobile-menu-links">
+              <Link to="/" className="mobile-nav-link" onClick={closeMobileMenu} aria-current={currentPage('/')}>
+                <span className="mobile-link-icon" aria-hidden="true">🏠</span>
+                Home
               </Link>
-              <Link to="/dashboard" className="mobile-nav-link" onClick={closeMobileMenu} aria-current={currentPage('/dashboard')}>
-                <span className="mobile-link-icon" aria-hidden="true">📊</span>
-                Dashboard
+              <Link to="/oportunidades" className="mobile-nav-link" onClick={closeMobileMenu} aria-current={currentPage('/oportunidades')}>
+                <span className="mobile-link-icon" aria-hidden="true">📋</span>
+                Oportunidades
               </Link>
-            </>
-          )}
-        </div>
+              {signed && (
+                <>
+                  <Link to="/perfil" className="mobile-nav-link" onClick={closeMobileMenu} aria-current={currentPage('/perfil')}>
+                    <span className="mobile-link-icon" aria-hidden="true">👤</span>
+                    Meu Perfil
+                  </Link>
+                  <Link to="/dashboard" className="mobile-nav-link" onClick={closeMobileMenu} aria-current={currentPage('/dashboard')}>
+                    <span className="mobile-link-icon" aria-hidden="true">📊</span>
+                    Dashboard
+                  </Link>
+                </>
+              )}
+            </div>
 
-        <div className="mobile-menu-actions">
-          {/* O menu fecha ao abrir o painel: dois menus com foco preso ao mesmo tempo brigariam pelo Tab/Escape */}
-          <AccessibilityButton className="a11y-trigger--menu" onOpen={closeMobileMenu} />
-          {signed ? (
-            <button onClick={handleLogout} className="btn btn-outline btn-block">
-              <span aria-hidden="true">🚪</span> Sair
-            </button>
-          ) : (
-            <>
-              <Link to="/login" className="btn btn-outline btn-block" onClick={closeMobileMenu}>
-                Login
-              </Link>
-              <Link to="/cadastro" className="btn btn-primary btn-block" onClick={closeMobileMenu}>
-                Cadastrar
-              </Link>
-            </>
-          )}
-        </div>
-      </nav>
+            <div className="mobile-menu-actions">
+              {/* O menu fecha ao abrir o painel: dois menus com foco preso ao mesmo tempo brigariam pelo Tab/Escape */}
+              <AccessibilityButton className="a11y-trigger--menu" onOpen={closeMobileMenu} />
+              {signed ? (
+                <button onClick={handleLogout} className="btn btn-outline btn-block">
+                  <span aria-hidden="true">🚪</span> Sair
+                </button>
+              ) : (
+                <>
+                  <Link to="/login" className="btn btn-outline btn-block" onClick={closeMobileMenu}>
+                    Login
+                  </Link>
+                  <Link to="/cadastro" className="btn btn-primary btn-block" onClick={closeMobileMenu}>
+                    Cadastrar
+                  </Link>
+                </>
+              )}
+            </div>
+          </nav>
+        </>,
+        document.body
+      )}
     </header>
   );
 }

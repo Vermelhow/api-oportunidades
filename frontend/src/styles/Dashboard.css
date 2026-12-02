@@ -1139,7 +1139,7 @@ body.sidebar-collapsed .dashboard-content {
   }
 
   .dashboard-header {
-    padding: 5rem 1.25rem 1.25rem;
+    padding: 1.5rem 1.25rem;
     gap: 1.25rem;
     text-align: center;
   }
@@ -1444,5 +1444,138 @@ body.sidebar-collapsed .dashboard-content {
   
   .section-title {
     font-size: 1.375rem;
+  }
+}
+
+/* =================================================================
+   REVISÃO MOBILE (01/12/2026) - teste em celular real
+   Centraliza e organiza as informações do painel em telas estreitas.
+   ================================================================= */
+
+@media (max-width: 767px) {
+  /* Duas colunas de cartões iguais, com ícone, rótulo e número centralizados.
+     Home.css (.stat-info em coluna, alinhado à esquerda) vazava para cá e deixava o texto fora do eixo do ícone. */
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .stats-grid .stat-card {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 1.25rem 0.875rem;
+    text-align: center;
+    /* Em cartão centralizado o destaque colorido vai para o topo, no lugar da lateral */
+    border-left: 2px solid #d1d5db;
+    border-top: 4px solid var(--stat-color);
+  }
+
+  .stats-grid .stat-card:hover {
+    border-left-width: 2px;
+  }
+
+  .stats-grid .stat-info {
+    display: block;
+    flex: 0 1 auto;
+    width: 100%;
+    text-align: center;
+  }
+
+  .stats-grid .stat-label {
+    margin-bottom: 0.375rem;
+    letter-spacing: 0.3px;
+    overflow-wrap: anywhere;
+  }
+
+  .stats-grid .stat-row {
+    justify-content: center;
+  }
+
+  .stats-grid .stat-description {
+    margin-top: 0.375rem;
+  }
+
+  /* Títulos de seção e cabeçalhos centralizados (prefixo: Home.css também usa .section-title/.section-header) */
+  .dashboard-content .section-title {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .dashboard-content .section-title::after {
+    background: linear-gradient(90deg, transparent 0%, var(--primary-blue) 50%, transparent 100%);
+  }
+
+  .dashboard-content .section-header {
+    align-items: center;
+    text-align: center;
+  }
+
+  .dashboard-content .section-header .section-title {
+    margin-bottom: 0;
+  }
+
+  .insight-card {
+    text-align: center;
+  }
+
+  .insight-card .insight-header {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .alert-card {
+    align-items: center;
+    text-align: center;
+  }
+
+  .alert-content {
+    align-items: center;
+    width: 100%;
+  }
+
+  .alert-action {
+    align-self: center;
+  }
+
+  .info-grid .info-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-left: 0;
+    border-top: 4px solid var(--primary-blue);
+  }
+
+  .info-actions {
+    justify-content: center;
+  }
+
+  .info-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding-inline: var(--spacing-lg);
+  }
+
+  .user-info-card {
+    padding: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 479px) {
+  .activity-item {
+    align-items: center;
+    text-align: center;
+  }
+
+  .activity-meta {
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Em telas muito estreitas o rótulo em maiúsculas ("ORGANIZAÇÕES") não cabe em meia coluna */
+@media (max-width: 359px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

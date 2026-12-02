@@ -508,3 +508,51 @@ npm run dev
 ```
 
 Projeto pronto para deploy e apresentação! ✨
+
+## Revisão complementar — 01/12/2026
+
+- Foi feita uma verificação no navegador integrado com Playwright, usando emulação de viewport em 320, 375, 390, 430 e 768px. Isso valida a renderização no navegador, mas não substitui o teste em aparelho físico.
+- As rotas públicas, de oportunidade, perfil, interesses, dashboard, administração e 404 foram verificadas nesses tamanhos. O menu móvel e o painel de acessibilidade também foram abertos e medidos; os ajustes de texto em 150% e espaçamento amplo foram conferidos em 320 e 768px.
+- A busca com um termo longo sem espaços causava rolagem horizontal no feedback de nenhum resultado. `SearchBar.css` agora permite que o texto quebre dentro do espaço disponível; a repetição do teste não encontrou rolagem horizontal nos cinco tamanhos, inclusive com as preferências ampliadas verificadas.
+- Para o teste na rede local, o backend e o Vite devem ser vinculados ao IP Wi-Fi atual do Mac; a API já responde com CORS permitido. A demonstração deve usar `HOME` temporário, não a base real:
+
+  ```bash
+  # Terminal 1, na raiz do repositório
+  HOST=192.168.68.59 HOME=/tmp/api-oportunidades-demo.fltsrN PORT=3100 node server.js
+
+  # Terminal 2, em frontend/
+  VITE_API_URL=http://192.168.68.59:3100 npm run dev -- --host 192.168.68.59 --port 5174
+  ```
+
+  Encerre ambos com `Ctrl+C`. O endereço muda se o IP local do Mac mudar.
+- Testes físicos em celular, incluindo conexão pela rede Wi-Fi e conferência visual/toque, continuam pendentes e devem ser realizados antes da entrega.
+
+## Revisão após teste em celular real — 01/12/2026
+
+Problemas relatados após o primeiro teste no aparelho. Boa parte nasceu de regras de CSS globais de uma página que vazavam para outras (a folha de estilo é uma única cascata; vale a regra carregada por último).
+
+| # | Problema | Causa | Correção |
+|---|----------|-------|----------|
+| 1 | Página inicial mal centralizada | `Oportunidades.css`/`Dashboard.css` redefinem `.stat-item`, `.stat-icon`, `.stat-info`, `.section-header`; o texto ficava à esquerda do ícone e o selo "Sobre o Projeto" fora do eixo | `Home.css`: seletores compostos no celular (≤768px) |
+| 2 | "Explorar Oportunidades" sem destaque | `.btn-primary` redefinido por `AdminOrganizacoesLista.css`; ficava igual a "Saiba Mais" | `Home.css`: botão maior (≥62px), degradê índigo com contraste ≥7:1 e sombra; "Saiba Mais" contornado e menor |
+| 3 | Título "Oportunidades de Voluntariado" à esquerda e com vazio abaixo | `.header-content { flex: 1 1 300px }` em coluna vira altura de 300px | `Oportunidades.css`: bloco centralizado, `flex: 0 1 auto`, título fluido; escopo `.oportunidades-page` |
+| 4 | Caixas de busca com borda dupla e ícone fora do lugar | `AdminOrganizacoesLista.css` definia `.search-bar/.search-icon/.search-input` globais | Esses seletores agora têm prefixo `.search-bar-container`; `SearchBar.css` refeito (uma borda de 2px ≥3:1, 52px de altura, ícone centralizado, fonte 16px); a busca de organizações segue o mesmo visual |
+| 5 | "Ouvir esta oportunidade" sem voz no celular | Ver abaixo | `speech.js`, `ReadAloud.jsx` |
+| 6 | Menu hambúrguer ficava por baixo do título | O logo e o botão (z-index 1001) ficavam acima do painel (1000), dentro do cabeçalho sticky | `Header.jsx`: menu e fundo escuro vão para o `<body>` (portal, z-index 1040/1050); botão "Fechar menu" próprio; `100dvh` e área segura do iPhone; rolagem do fundo travada com o menu aberto |
+| 7 | Ícones sobre o texto digitado no login | `.form-input` do `Cadastro.css` zerava o recuo esquerdo reservado ao ícone | `Login.css`: `.input-wrapper .form-input` com recuo à esquerda (ícone) e à direita (olho e ✓); fonte 16px |
+| 8 | Dashboard pouco centralizado | `Home.css` (`.stat-info`) vazava para os cartões; `padding-top: 5rem` herdado de um botão flutuante antigo | `Dashboard.css`: cartões 2x2 centralizados (1 coluna em ≤359px), títulos, insights, alertas e dados do usuário centralizados |
+| 9 | Caixas "Todas/Ativas/Encerradas/Pausadas" | Borda inferior transparente de 4px deixava a caixa "aberta" | `AdminOportunidadesLista.css`: borda uniforme, grade 2x2 do mesmo tamanho; indicador da aba ativa (barra interna) mantido (REQ-A21) |
+| 10 | Cartões de oportunidades e organizações desalinhados | Padding duplicado do contêiner; `.btn { width: 100% }` do `AdminOportunidades.css` empilhava botões; `.info-item` (Dashboard) e `.info-icon` (36px) vazavam | `.admin-lista` (nova classe no `<main>` das duas listas): cartões na largura do cabeçalho, conteúdo centralizado, três ações lado a lado com 44px |
+
+### Investigação da voz (item 5)
+
+- **Reproduzido em navegador desktop (Chromium, origem HTTP da rede local):** o clique chama `speak()` com ativação do usuário e a leitura começa; pausar e parar funcionam. O fluxo de disparo está correto, e a origem HTTP não bloqueia a síntese (a Web Speech API de síntese não exige contexto seguro).
+- **Falha encontrada:** `start()` chamava `speechSynthesis.cancel()` imediatamente antes do primeiro `speak()`, mesmo sem nada tocando. `cancel()` seguido de `speak()` no mesmo instante é um padrão conhecido por descartar a fala nova no Safari/iOS e no Chrome Android. Agora só cancela quando há leitura própria ou fala de terceiros na fila.
+- **Mensagens específicas:** `not-allowed` (áudio bloqueado), `audio-busy`/`audio-hardware` e `language-unavailable`/`voice-unavailable` agora têm texto próprio; a mensagem de "não começou" cita o modo silencioso (no iPhone, o botão lateral) e o texto de apoio do botão lembra de aumentar o volume.
+- **Não confirmado em aparelho:** o resultado em iPhone/Android depende do motor de voz, do volume/modo silencioso e da voz pt-BR instalada. Se ainda não houver áudio, a mensagem exibida na tela indica a causa provável.
+
+### Verificações
+
+- Testes do frontend: 86 aprovados (3 novos para o leitor de voz); build de produção aprovado; ESLint sem novos problemas nos arquivos alterados.
+- Navegador integrado (emulação de viewport, **não** celular físico) em 320, 375, 390, 430 e 768px: 90 visitas (18 rotas x 5 larguras) sem rolagem horizontal; medições de centralização, tamanho dos botões, alinhamento do ícone da busca, recuo dos campos de login, menu acima do conteúdo e fechamento com Esc; repetição no bundle de produção (320 e 390px); 28 visitas com texto 150% + espaçamento amplo e alto contraste, sem rolagem horizontal.
+- Pendente: conferência no celular físico (lista no relatório da sessão).

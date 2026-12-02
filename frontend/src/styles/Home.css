@@ -800,3 +800,142 @@
     padding: 0.875rem 1.25rem;
   }
 }
+
+/* =================================================================
+   REVISÃO MOBILE (01/12/2026) - teste em celular real
+   ================================================================= */
+
+/* Botão principal da hero: é a ação mais importante da página, então ganha tamanho, cor e sombra próprios.
+   .btn-primary é redefinido por várias páginas (AdminOrganizacoesLista.css deixava este botão igual aos demais),
+   por isso o seletor é composto. Contraste do texto branco: >= 7:1 em todo o degradê. */
+.hero-buttons .btn-primary {
+  min-height: 3.5rem;
+  padding: 1rem 2.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(67, 56, 202, 0.4), 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.hero-buttons .btn-primary:hover {
+  background: linear-gradient(135deg, #3730a3 0%, #5b21b6 100%);
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(67, 56, 202, 0.5), 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* O botão secundário fica contornado e menor para não competir com o principal */
+.hero-buttons .btn-secondary {
+  min-height: 3rem;
+  padding: 0.75rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--indigo-text);
+  background: transparent;
+  border: 2px solid var(--indigo-text);
+  box-shadow: none;
+}
+
+.hero-buttons .btn-secondary:hover:not(:disabled) {
+  color: var(--indigo-text);
+  background: rgba(85, 99, 214, 0.1);
+  border-color: var(--indigo-text);
+}
+
+/* Estatísticas da hero: Oportunidades.css também define .stat-item (coluna, borda lateral, 150px)
+   e vazava para cá, deixando o ícone centralizado e o texto encostado à esquerda (corrigido só no celular/tablet
+   estreito para não alterar o desktop) */
+.hero-title,
+.section-title,
+.cta-title {
+  text-wrap: balance;
+}
+
+@media (max-width: 768px) {
+  .hero-stats .stat-item {
+    flex-direction: row;
+    flex: none;
+    min-width: 0;
+    border-left: 0;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  /* Dashboard.css também define .stat-icon (caixa de 80px) e .stat-info (flex: 1): o grupo ícone + texto
+     ficava encostado à esquerda do cartão em vez de centralizado */
+  .hero-stats .stat-icon {
+    width: auto;
+    height: auto;
+    font-size: 2rem;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .hero-stats .stat-info {
+    flex: 0 1 auto;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-description {
+    margin-bottom: 2rem;
+  }
+
+  .hero-buttons {
+    margin-bottom: 2rem;
+  }
+
+  /* A caixa do botão principal é a única de largura total com altura maior */
+  .hero-buttons .btn-primary {
+    min-height: 4rem;
+    font-size: 1.25rem;
+  }
+
+  .hero-buttons .btn-secondary {
+    min-height: 3rem;
+    padding-block: 0.625rem;
+  }
+
+  .hero-buttons .btn-secondary span {
+    font-size: 1.125rem;
+  }
+
+  .hero-stats {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  /* Dashboard.css também define .section-header (flex em coluna alinhado à esquerda) e .section-title (margens de painel):
+     o selo "Sobre o Projeto" ficava à esquerda do título centralizado e havia um vazio entre título e texto */
+  .home-container .section-header {
+    display: block;
+    text-align: center;
+  }
+
+  .home-container .section-title {
+    display: block;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0;
+  }
+
+  .about-card {
+    text-align: center;
+  }
+
+  .about-card p {
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-buttons .btn-primary {
+    padding-inline: 1rem;
+    font-size: 1.0625rem;
+  }
+}

@@ -447,3 +447,48 @@
     font-size: 0.8125rem;
   }
 }
+
+/* =================================================================
+   REVISÃO MOBILE (01/12/2026) - teste em celular real
+   ================================================================= */
+
+@media (max-width: 768px) {
+  /* Título centralizado: .page-header vira coluna e o .header-content tinha flex: 1 1 300px,
+     que em coluna vira ALTURA (300px) e deixava um vazio enorme abaixo do subtítulo.
+     Prefixado com .oportunidades-page porque AdminOportunidades.css também usa .page-header. */
+  .oportunidades-page .page-header {
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+  }
+
+  .oportunidades-page .page-header .header-content {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
+  .oportunidades-page .page-header .page-title {
+    font-size: clamp(1.625rem, 7vw, 2rem);
+    margin-bottom: var(--spacing-sm);
+    text-wrap: balance;
+  }
+
+  .oportunidades-page .page-header .page-subtitle {
+    margin-inline: auto;
+    max-width: 32rem;
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 480px) {
+  .oportunidades-page {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .oportunidades-page .page-header {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+}

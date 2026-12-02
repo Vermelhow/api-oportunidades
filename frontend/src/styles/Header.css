@@ -326,7 +326,8 @@
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
-  z-index: 999;
+  /* O menu e o fundo ficam no <body> (portal no Header.jsx); estas camadas ficam acima de qualquer bloco da página */
+  z-index: var(--z-modal-backdrop, 1040);
   animation: fadeIn 0.3s ease;
 }
 
@@ -344,18 +345,21 @@
   position: fixed;
   top: 0;
   right: -100%;
-  width: 85%;
-  max-width: 400px;
+  /* Deixa uma faixa do fundo escuro visível para tocar e fechar, mesmo em 320px */
+  width: min(88vw, 22.5rem);
   height: 100vh;
+  /* 100dvh acompanha a barra de endereço do navegador do celular; 100vh a ignora e esconde o rodapé do menu */
+  height: 100dvh;
   background: white;
   box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
-  z-index: 1000;
+  z-index: var(--z-modal, 1050);
   display: flex;
   flex-direction: column;
   /* Mantém invisível e fora da ordem de tabulação enquanto fechado */
   visibility: hidden;
   transition: right 0.3s ease, visibility 0s linear 0.3s;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .mobile-menu.open {
@@ -365,15 +369,56 @@
 }
 
 .mobile-menu-header {
-  padding: 2rem 1.5rem;
+  padding: 1rem 1.5rem 1.5rem;
   background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
   color: white;
+}
+
+.mobile-menu-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mobile-menu-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.mobile-menu-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* REQ-A25: área de toque de 44x44px */
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  color: white;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mobile-menu-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: white;
+}
+
+.mobile-menu-close:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
 }
 
 .mobile-user-info {
   display: flex;
   align-items: center;
   gap: 1rem;
+  margin-top: 1rem;
+  min-width: 0;
 }
 
 .mobile-user-avatar {
@@ -392,12 +437,16 @@
   font-size: 1.125rem;
   font-weight: 700;
   margin: 0;
+  color: white;
+  overflow-wrap: anywhere;
 }
 
 .mobile-user-email {
   font-size: 0.875rem;
+  color: white;
   opacity: 0.9;
   margin: 0.25rem 0 0 0;
+  overflow-wrap: anywhere;
 }
 
 .mobile-menu-links {
@@ -435,10 +484,35 @@
 
 .mobile-menu-actions {
   padding: 1.5rem;
+  /* Em iPhones com barra inferior, o último botão não fica sob a área de gestos */
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   border-top: 2px solid var(--bg-gray);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+/* Os três botões do rodapé do menu compartilham a mesma altura, raio e alinhamento
+   (.btn-outline e .btn-primary são redefinidos por outras páginas e deixavam cada botão com um visual) */
+.mobile-menu-actions .btn,
+.mobile-menu-actions .a11y-trigger {
+  min-height: 3rem;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.mobile-menu-actions .btn-outline {
+  background: #ffffff;
+  color: var(--primary-blue);
+  border: 2px solid var(--primary-blue);
+  box-shadow: none;
+}
+
+.mobile-menu-actions .btn-outline:hover {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border-color: var(--primary-blue);
 }
 
 /* Button Styles */
@@ -587,6 +661,7 @@
     font-size: 1.5rem;
   }
 
+  /* Telas pequenas: painel em largura total, como antes (menos largura quebrava os itens com texto ampliado) */
   .mobile-menu {
     width: 100%;
   }

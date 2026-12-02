@@ -104,6 +104,38 @@
   color: var(--text-medium);
 }
 
+/* Cadastro.css também define .form-input (padding igual nos 4 lados) e, por carregar depois, apagava o recuo
+   reservado ao ícone: o emoji ficava por cima do texto digitado. Seletor composto para vencer em qualquer ordem.
+   16px de fonte evita o zoom automático do Safari no iPhone ao tocar no campo. */
+.input-wrapper .form-input {
+  min-height: 3.25rem;
+  padding: 0.875rem 1rem 0.875rem 3.25rem;
+  font-size: 1rem;
+}
+
+/* Campo de senha: espaço à direita para o botão de mostrar/ocultar (44px de toque) */
+.input-wrapper:has(.toggle-password) .form-input {
+  padding-right: 3.5rem;
+}
+
+/* Ícone de "campo válido" (✓) à direita: o texto digitado para antes dele, sem ficar por baixo */
+.input-wrapper:has(.input-success-icon) .form-input {
+  padding-right: 2.75rem;
+}
+
+.input-wrapper:has(.toggle-password):has(.input-success-icon) .form-input {
+  padding-right: 5.5rem;
+}
+
+.input-wrapper .input-icon {
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  line-height: 1;
+}
+
 .toggle-password {
   position: absolute;
   /* REQ-A25: área de toque de 44x44px. O deslocamento do right mantém o ícone

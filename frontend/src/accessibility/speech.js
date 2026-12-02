@@ -22,6 +22,15 @@ export const START_TIMEOUT_MS = 8000;
 
 const SENTENCE_END = '.!?…;:';
 
+// Códigos de SpeechSynthesisErrorEvent com causa que o usuário consegue resolver
+const ERROR_CODES = {
+  'not-allowed': 'blocked',
+  'audio-busy': 'audio',
+  'audio-hardware': 'audio',
+  'language-unavailable': 'no-voice',
+  'voice-unavailable': 'no-voice',
+};
+
 export function isSpeechSupported(win = typeof window === 'undefined' ? undefined : window) {
   return Boolean(
     win &&
@@ -154,7 +163,7 @@ function hasPortugueseVoice(voices) {
  *   supported    navegador oferece SpeechSynthesis
  *   status       'idle' | 'speaking' | 'paused'
  *   outcome      resultado da última leitura: null | 'finished' | 'stopped' | 'error'
- *   error        null | 'unsupported' | 'empty' | 'failed' | 'not-started'
+ *   error        null | 'unsupported' | 'empty' | 'failed' | 'not-started' | 'blocked' | 'audio' | 'no-voice'
  *   index/total  trecho atual (1-based) e quantidade de trechos; 0 quando parado
  *   voiceMissing true quando o dispositivo lista vozes, mas nenhuma em português
  */
@@ -209,13 +218,13 @@ export function createSpeechReader({
   }
 
   // Cancela qualquer fala em andamento e invalida os eventos que ela ainda possa disparar
-  function interrupt() {
+  function interrupt({ cancelEngine = true } = {}) {
     generation += 1;
     clearTimers();
     current = null;
     pendingIndex = null;
     const api = getApi();
-    if (!api) return;
+    if (!api || !cancelEngine) return;
     try {
       api.synth.cancel();
       // Chromium mantém "paused" após cancel(): sem isto a próxima fala ficaria muda
@@ -223,6 +232,12 @@ export function createSpeechReader({
     } catch {
       // motor de voz indisponível: nada a cancelar
     }
+  }
+
+  // cancel() seguido de speak() no mesmo instante faz Safari/iOS e Chrome Android descartarem a fala nova.
+  // Só cancela ao iniciar quando há algo a cancelar (leitura própria ou fala de terceiros na fila).
+  function engineBusy(api) {
+    return snapshot.status !== 'idle' || Boolean(api.synth.speaking || api.synth.pending || api.synth.paused);
   }
 
   function end(outcome, error = null) {
@@ -310,7 +325,7 @@ export function createSpeechReader({
       }
       return;
     }
-    end('error', 'failed');
+    end('error', ERROR_CODES[code] || 'failed');
   }
 
   function start(segments) {
@@ -327,7 +342,7 @@ export function createSpeechReader({
       return false;
     }
 
-    interrupt();
+    interrupt({ cancelEngine: engineBusy(api) });
     chunks = nextChunks;
     setSnapshot({ status: 'speaking', outcome: null, error: null, index: 1, total: chunks.length });
 

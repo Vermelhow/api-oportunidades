@@ -259,6 +259,19 @@ describe('leitor: iniciar', () => {
     );
   });
 
+  it('com o motor ocioso, o primeiro speak() não é precedido de cancel() (Safari/iOS e Chrome Android descartam a fala)', () => {
+    const ctx = track(setup());
+    ctx.reader.start(['Título da vaga']);
+    assert.deepEqual(ctx.synth.log, ['speak']);
+  });
+
+  it('com fala de terceiros na fila, cancela antes de falar para não sobrepor', () => {
+    const ctx = track(setup());
+    ctx.synth.speaking = true;
+    ctx.reader.start(['Título da vaga']);
+    assert.deepEqual(ctx.synth.log, ['cancel', 'speak']);
+  });
+
   it('sem voz em português, deixa o navegador escolher pela língua', () => {
     const ctx = track(setup({ voices: [{ lang: 'en-US' }] }));
     ctx.reader.start(['Olá']);
@@ -368,7 +381,7 @@ describe('leitor: pausar e continuar', () => {
     ctx.reader.resume();
     mock.timers.tick(400);
     assert.deepEqual(ctx.synth.utterances.map((u) => u.text), ['Um.', 'Um.']);
-    assert.equal(ctx.synth.log.filter((entry) => entry === 'cancel').length, 2, 'cancela antes de falar de novo: sem sobreposição');
+    assert.deepEqual(ctx.synth.log, ['speak', 'pause', 'resume', 'cancel', 'speak'], 'cancela antes de falar de novo: sem sobreposição');
   });
 
   it('não repete o trecho quando o motor realmente continuou falando', () => {
@@ -446,7 +459,7 @@ describe('leitor: parar, reiniciar e evitar sobreposição', () => {
     const antiga = ctx.synth.current;
     ctx.reader.start(['Nova um', 'Nova dois']);
 
-    assert.equal(ctx.synth.log.filter((entry) => entry === 'cancel').length >= 2, true);
+    assert.equal(ctx.synth.log.filter((entry) => entry === 'cancel').length >= 1, true);
     assert.equal(ctx.synth.current.text, 'Nova um.');
 
     // Eventos tardios da fala antiga não podem avançar a leitura nova
@@ -493,6 +506,17 @@ describe('leitor: falhas do motor de voz', () => {
     assert.doesNotThrow(() => ctx.reader.start(['Um']));
     assert.equal(ctx.reader.getSnapshot().error, 'failed');
     assert.equal(ctx.reader.getSnapshot().status, 'idle');
+  });
+
+  it('traduz erros que o usuário consegue resolver (áudio bloqueado, em uso ou sem voz)', () => {
+    const casos = { 'not-allowed': 'blocked', 'audio-busy': 'audio', 'audio-hardware': 'audio', 'language-unavailable': 'no-voice', 'voice-unavailable': 'no-voice', network: 'failed' };
+    for (const [codigo, esperado] of Object.entries(casos)) {
+      const ctx = track(setup());
+      ctx.reader.start(['Um']);
+      ctx.synth.fail(codigo);
+      assert.equal(ctx.reader.getSnapshot().error, esperado, codigo);
+      ctx.reader.reset();
+    }
   });
 
   it('cancelamento externo (outra aba, script ou extensão) encerra como interrompida', () => {

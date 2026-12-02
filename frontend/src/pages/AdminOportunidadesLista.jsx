@@ -147,7 +147,7 @@ export default function AdminOportunidadesLista() {
     <div className="admin-layout">
       <Sidebar />
       
-      <main className="admin-content" id="main-content">
+      <main className="admin-content admin-lista" id="main-content">
         {/* Header */}
         <div className="admin-header">
           <div>

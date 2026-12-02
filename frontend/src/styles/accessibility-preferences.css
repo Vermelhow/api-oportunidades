@@ -68,6 +68,12 @@ html[data-a11y-text="150"] {
   }
 }
 
+/* Menu mobile com texto ampliado ou muito espaçado: usa a largura toda (até 26rem) para os itens
+   e os botões não quebrarem letra a letra num painel de 88% da tela */
+html:is([data-a11y-text="125"], [data-a11y-text="150"], [data-a11y-letter="wide"], [data-a11y-word="wide"]) .mobile-menu {
+  width: min(100vw, 26rem);
+}
+
 /* --------------------------------------------------------------------------
    Reflow com texto ampliado ou espaçado (A29/A31)
    Rótulos de botão deixam de ser nowrap e palavras muito longas podem quebrar,
