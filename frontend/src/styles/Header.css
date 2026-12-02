@@ -492,10 +492,9 @@
   gap: 0.75rem;
 }
 
-/* Os três botões do rodapé do menu compartilham a mesma altura, raio e alinhamento
+/* Os botões do rodapé do menu compartilham a mesma altura, raio e alinhamento
    (.btn-outline e .btn-primary são redefinidos por outras páginas e deixavam cada botão com um visual) */
-.mobile-menu-actions .btn,
-.mobile-menu-actions .a11y-trigger {
+.mobile-menu-actions .btn {
   min-height: 3rem;
   border-radius: var(--radius-md);
   font-size: 1rem;

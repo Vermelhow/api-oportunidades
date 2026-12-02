@@ -1,35 +1,34 @@
 import useAccessibility from '../hooks/useAccessibility';
+import AccessibilityIcon from './AccessibilityIcon';
 import '../styles/AccessibilityButton.css';
 
 /**
- * Gatilho do painel de acessibilidade. O painel é único (AccessibilityPanel,
- * montado em App.jsx); cada layout apenas posiciona este botão.
+ * Botão flutuante da central de acessibilidade, com o símbolo de acessibilidade da ONU.
  *
- * @param {string} className - variante visual por contexto (ex.: a11y-trigger--header)
- * @param {boolean} iconOnly - mostra só o ícone; o nome acessível continua "Acessibilidade"
- * @param {function} onOpen - chamado antes de abrir (ex.: fechar um menu que contém o botão)
+ * Existe uma única instância (App.jsx), fixa no canto inferior direito em todas as telas, públicas,
+ * autenticadas e administrativas. O painel (AccessibilityPanel) é único e vive no <body>.
+ *
+ * Fica logo depois do link "Pular para o conteúdo principal" na ordem do DOM, para quem usa teclado ou
+ * leitor de tela chegar à central sem percorrer a página inteira; visualmente, é o botão do canto.
+ * A <aside> dá a ele uma região própria para navegação por landmarks e não ocupa espaço no layout.
  */
-export default function AccessibilityButton({ className = '', iconOnly = false, onOpen }) {
+export default function AccessibilityButton() {
   const { isPanelOpen, openPanel, panelId } = useAccessibility();
 
-  function handleClick(event) {
-    onOpen?.();
-    openPanel(event.currentTarget);
-  }
-
   return (
-    <button
-      type="button"
-      className={`a11y-trigger ${className}`.trim()}
-      aria-haspopup="dialog"
-      aria-expanded={isPanelOpen}
-      aria-controls={panelId}
-      aria-label={iconOnly ? 'Acessibilidade' : undefined}
-      title={iconOnly ? 'Acessibilidade' : undefined}
-      onClick={handleClick}
-    >
-      <span className="a11y-trigger-icon" aria-hidden="true">Aa</span>
-      {!iconOnly && <span className="a11y-trigger-label">Acessibilidade</span>}
-    </button>
+    <aside className="a11y-fab-region" aria-label="Acessibilidade">
+      <button
+        type="button"
+        className="a11y-fab"
+        aria-haspopup="dialog"
+        aria-expanded={isPanelOpen}
+        aria-controls={panelId}
+        aria-label="Central de acessibilidade"
+        title="Central de acessibilidade"
+        onClick={(event) => openPanel(event.currentTarget)}
+      >
+        <AccessibilityIcon />
+      </button>
+    </aside>
   );
 }

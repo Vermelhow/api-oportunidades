@@ -1,116 +1,109 @@
-/* Gatilho do painel de acessibilidade: a base só cuida do layout; cada contexto define as cores */
+/* Botão flutuante da central de acessibilidade (símbolo da ONU).
+   Fixo no canto inferior direito, em todas as telas e em qualquer tamanho de texto. */
 
-.a11y-trigger {
+:root {
+  --a11y-fab-size: 56px;
+  --a11y-fab-offset: 16px;
+  /* Faixa que o botão ocupa no canto. O fim da página reserva este espaço (abaixo) e o foco por
+     teclado e as âncoras rolam para acima dela, então nada fica permanentemente sob o botão. */
+  --a11y-fab-clearance: calc(var(--a11y-fab-size) + var(--a11y-fab-offset) * 2);
+}
+
+@media (max-width: 480px) {
+  :root {
+    --a11y-fab-size: 52px;
+  }
+}
+
+/* Viewport baixo (paisagem no celular, zoom 400%): botão menor e mais próximo da borda,
+   ainda acima dos 44px de área de toque */
+@media (max-height: 480px) {
+  :root {
+    --a11y-fab-size: 48px;
+    --a11y-fab-offset: 8px;
+  }
+}
+
+html {
+  scroll-padding-bottom: var(--a11y-fab-clearance);
+}
+
+/* Fim da página: o botão fica em espaço livre, abaixo do último texto ou botão.
+   O espaço é padding dentro de elementos que já têm o fundo da página (rodapé e telas com menu lateral),
+   então não aparece nenhuma faixa diferente. */
+.footer,
+.dashboard-layout,
+.admin-layout {
+  padding-bottom: var(--a11y-fab-clearance);
+}
+
+/* A <aside> só dá nome e região ao botão; a caixa dela não ocupa espaço no layout */
+.a11y-fab-region {
+  margin: 0;
+  padding: 0;
+}
+
+.a11y-fab {
+  /* Abaixo do cabeçalho (1000), do menu lateral (1000), dos menus e fundos escuros (999+), das janelas e
+     dos avisos: o botão nunca cobre um menu aberto nem fica clicável por cima do fundo escuro dele */
+  position: fixed;
+  right: max(var(--a11y-fab-offset), env(safe-area-inset-right, 0px));
+  bottom: max(var(--a11y-fab-offset), env(safe-area-inset-bottom, 0px));
+  z-index: 900;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  /* REQ-A25: área de toque de pelo menos 44px */
-  min-height: 44px;
+  /* REQ-A25: área de toque de pelo menos 44px; px (não rem) para o botão não crescer com o tamanho de texto */
+  width: var(--a11y-fab-size);
+  height: var(--a11y-fab-size);
   min-width: 44px;
-  font-family: inherit;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.2;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  border: 3px solid var(--primary-dark);
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
   cursor: pointer;
-  white-space: nowrap;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
-.a11y-trigger-icon {
-  font-weight: 800;
-  font-size: 1rem;
-  letter-spacing: 0;
+.a11y-fab:hover {
+  background: var(--primary-light);
+  border-color: var(--primary-blue);
 }
 
-/* Header (barra escura) */
-.a11y-trigger--header {
-  padding: 0.5rem 0.875rem;
-  background: transparent;
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  border-radius: var(--radius-md);
+.a11y-fab:active {
+  transform: scale(0.95);
 }
 
-.a11y-trigger--header:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: #ffffff;
-}
-
-.a11y-trigger--header:focus-visible,
-.a11y-trigger--bar:focus-visible,
-.a11y-trigger--sidebar:focus-visible {
+/* Contorno duplo (claro por dentro, escuro por fora): aparece sobre fundo claro, escuro ou preto */
+.a11y-fab:focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 2px;
-  box-shadow: 0 0 0 6px #003d66;
+  box-shadow: 0 0 0 6px #003d66, 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
-/* Menu mobile do Header (fundo branco) */
-.a11y-trigger--menu {
-  width: 100%;
-  padding: 0.75rem 1.25rem;
-  background: #ffffff;
-  color: var(--primary-blue);
-  border: 2px solid var(--primary-blue);
-  border-radius: var(--radius-md);
-  font-size: 1rem;
+.a11y-un-icon {
+  display: block;
+  width: 90%;
+  height: 90%;
+  pointer-events: none;
 }
 
-.a11y-trigger--menu:hover {
-  background: var(--primary-light);
-}
+/* Cores forçadas do sistema (ex.: Windows em alto contraste): o símbolo tem traço preto, então o disco
+   precisa continuar claro; senão ele sumiria sobre um fundo escuro forçado */
+@media (forced-colors: active) {
+  .a11y-fab {
+    forced-color-adjust: none;
+    background: #ffffff;
+    border-color: CanvasText;
+  }
 
-.a11y-trigger--menu:focus-visible {
-  outline: 3px solid #003d66;
-  outline-offset: 2px;
-}
-
-/* Rodapé da Sidebar (desktop) */
-.a11y-trigger--sidebar {
-  display: flex;
-  margin-bottom: 0.75rem;
-  width: 100%;
-  padding: 0.875rem 1.5rem;
-  gap: 0.75rem;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  border-radius: 12px;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.a11y-trigger--sidebar:hover {
-  /* REQ-A19: 0.22 de branco sobre a parte clara do gradiente do menu lateral deixava o texto branco em 4,4:1 */
-  background: rgba(255, 255, 255, 0.18);
-  border-color: #ffffff;
-}
-
-.sidebar.collapsed .a11y-trigger--sidebar {
-  padding: 0.875rem;
-  gap: 0;
-}
-
-/* Barra superior mobile da Sidebar: só ícone, 48px */
-.a11y-trigger--bar {
-  margin-left: auto;
-  width: 3rem;
-  height: 3rem;
-  padding: 0;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.8);
-  border-radius: 12px;
-}
-
-.a11y-trigger--bar:hover {
-  background: rgba(255, 255, 255, 0.25);
-  border-color: #ffffff;
-}
-
-/* Em telas pequenas a barra superior já tem o gatilho; o do rodapé do menu lateral fica redundante */
-@media (max-width: 1023px) {
-  .sidebar .a11y-trigger--sidebar {
-    display: none;
+  .a11y-fab:focus-visible {
+    outline-color: Highlight;
   }
 }

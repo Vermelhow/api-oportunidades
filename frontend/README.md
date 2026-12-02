@@ -139,13 +139,16 @@ frontend/
 │   │   ├── SearchBar.jsx
 │   │   ├── FilterBar.jsx
 │   │   ├── AccessibilityButton.jsx
+│   │   ├── AccessibilityIcon.jsx
 │   │   ├── AccessibilityPanel.jsx
+│   │   ├── CategoryIcon.jsx
 │   │   ├── Loading.jsx
 │   │   ├── ErrorBoundary.jsx
 │   │   ├── FormField.jsx
 │   │   └── index.js        # Barrel exports
-│   ├── accessibility/      # Preferências (A29–A32) e leitura em voz alta (A33): módulos sem React + testes
+│   ├── accessibility/      # Preferências (A29–A32), recursos por necessidade e leitura em voz alta (A33): módulos sem React + testes
 │   │   ├── preferences.js
+│   │   ├── resources.js
 │   │   ├── speech.js
 │   │   └── opportunityReading.js
 │   ├── context/            # Context API (Estado Global)

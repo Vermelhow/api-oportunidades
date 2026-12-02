@@ -597,6 +597,25 @@ html[data-a11y-contrast="high"] .a11y-panel-header {
   border-bottom: 2px solid #ffffff !important;
 }
 
+/* Botão flutuante: o símbolo da ONU tem traço preto, então o disco continua branco (o resto da página é preto) */
+html[data-a11y-contrast="high"] .a11y-fab {
+  background-color: #ffffff !important;
+  border: 3px solid #ffff00 !important;
+}
+
+html[data-a11y-contrast="high"] .a11y-fab:hover {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* Abas: a atual fica em amarelo e em negrito */
+html[data-a11y-contrast="high"] :is(.a11y-tab[aria-selected="true"], .a11y-tab[aria-selected="true"]:hover) {
+  background-color: #ffff00 !important;
+  border-color: #ffff00 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
 html[data-a11y-contrast="high"] :is(.a11y-choice, .a11y-switch-row, .a11y-select) {
   background-color: #000000 !important;
   border: 2px solid #ffffff !important;

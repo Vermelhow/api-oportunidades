@@ -1,16 +1,25 @@
 import { useState, useEffect, useId } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import useAccessibility from '../hooks/useAccessibility';
 import useFocusTrap from '../hooks/useFocusTrap';
-import AccessibilityButton from './AccessibilityButton';
 import '../styles/Sidebar.css';
 
 export default function Sidebar() {
   const location = useLocation();
   const { user, logout } = useAuth();
+  const { isPanelOpen: isA11yPanelOpen } = useAccessibility();
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [a11yPanelWasOpen, setA11yPanelWasOpen] = useState(isA11yPanelOpen);
   const sidebarId = useId();
+
+  // Abrir a central de acessibilidade (ex.: pelo teclado) fecha o menu móvel: dois menus com foco preso
+  // ao mesmo tempo brigariam pelo Tab e pelo Escape
+  if (isA11yPanelOpen !== a11yPanelWasOpen) {
+    setA11yPanelWasOpen(isA11yPanelOpen);
+    if (isA11yPanelOpen) setIsMobileMenuOpen(false);
+  }
 
   const isActive = (path) => {
     return location.pathname === path ? 'active' : '';
@@ -110,7 +119,6 @@ export default function Sidebar() {
         >
           <span className="sidebar-menu-icon" aria-hidden="true">☰</span>
         </button>
-        <AccessibilityButton className="a11y-trigger--bar" iconOnly onOpen={closeMobileMenu} />
       </div>
 
       {/* Mobile Overlay */}
@@ -183,7 +191,6 @@ export default function Sidebar() {
 
       {/* Logout Button */}
       <div className="sidebar-footer">
-        <AccessibilityButton className="a11y-trigger--sidebar" iconOnly={isCollapsed} />
         <button
           onClick={handleLogout}
           className="btn-logout"

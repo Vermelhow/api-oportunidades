@@ -26,8 +26,8 @@ frontend/src/
 - **Layout**: Wrapper com Header e Footer
 - **OpportunityCard**: Card para exibir oportunidades
 - **Sidebar**: Menu lateral para área administrativa
-- **AccessibilityButton**: Gatilho do painel de acessibilidade (Header e Sidebar)
-- **AccessibilityPanel**: Painel único de personalização (gaveta lateral): tamanho do texto, alto contraste e espaçamento; inclui uma seção informativa sobre a leitura em voz alta
+- **AccessibilityButton**: Botão flutuante da central de acessibilidade, fixo no canto inferior direito de todas as telas, com o símbolo de acessibilidade da ONU (`AccessibilityIcon`, com créditos e licença no próprio arquivo e no rodapé do painel). Fica abaixo de menus, janelas e avisos, e o fim da página reserva espaço para ele
+- **AccessibilityPanel**: Painel único (gaveta lateral) organizado em quatro categorias (abas com ícone + texto): Visão, Mobilidade, Leitura e compreensão e Todos os recursos (padrão, sem exigir que o usuário informe condição alguma). Os botões ficam em 2 × 2 quando há espaço e em uma coluna quando não há (celulares estreitos ou texto ampliado). Reúne os ajustes (tamanho do texto, alto contraste, espaçamento, orientação sobre leitura em voz alta) e a lista dos recursos que já funcionam sempre, como navegação por teclado e foco visível. Quais recursos aparecem em cada categoria, e o ícone de cada uma (`CategoryIcon`, SVG próprio), é definido em `src/accessibility/resources.js`
 - **ReadAloud**: Leitura em voz alta de uma oportunidade (REQ-A33), na página de detalhes: iniciar, pausar, continuar e parar, com estado visual e aviso quando o navegador não oferece síntese de voz
 
 ### Componentes de Feedback
@@ -158,7 +158,7 @@ Gerencia notificações globais:
 ### AccessibilityContext
 Gerencia as preferências de acessibilidade (REQ-A29 a REQ-A32), fora do `AuthProvider`:
 - Tamanho do texto (100%, 125%, 150%), alto contraste escuro e espaçamento de linhas, letras, palavras e parágrafos
-- Estado do painel de acessibilidade (abrir/fechar, retorno do foco ao gatilho)
+- Estado do painel de acessibilidade (abrir/fechar, retorno do foco ao botão flutuante)
 - Persistência em `localStorage` (`@api-oportunidades:a11y-preferences`) e sincronização entre abas
 - A lógica de validação, leitura/gravação e aplicação fica em `src/accessibility/preferences.js` (sem React) e é aplicada em `main.jsx` antes do primeiro render
 - As preferências viram atributos `data-a11y-*` no `<html>`; os estilos correspondentes estão em `styles/accessibility-preferences.css` (importado por último). Sem preferência salva nenhum atributo existe e a plataforma renderiza como antes

@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { NotificationProvider } from "./context/NotificationContext";
 import { AccessibilityProvider } from "./context/AccessibilityContext";
-import { ErrorBoundary, AccessibilityPanel } from "./components";
+import { ErrorBoundary, AccessibilityButton, AccessibilityPanel } from "./components";
 import PrivateRoute from "./routes/PrivateRoute";
 
 import Home from "./pages/Home";
@@ -31,6 +31,7 @@ function App() {
       <ErrorBoundary>
         {/* Fora do AuthProvider: as preferências valem antes e depois do login */}
         <AccessibilityProvider>
+        <AccessibilityButton />
         <NotificationProvider>
           <AuthProvider>
             <BrowserRouter>
